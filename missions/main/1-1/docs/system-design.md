@@ -145,8 +145,8 @@ dock apps
 - 비밀값, 비밀번호, API 키, 이메일 출력, 기록 금지. 필요하면 마스킹
 
 [근거]
-- 아래 설정 목록이 만드는 기준. devices/imac-27-2019/README.md, devices/imac-27-2019/scripts/setup_<모듈>.sh는 읽는 출처 아님, 이 목록대로 새로 만들 산출물. 목록에 없는 설정 이름과 저장 위치, 앱 구분 이름, 명령, macOS 내부 기능 이름, 설치 방법과 경로, 버전은 지어내지 말 것.
-- 아래 목록만으로 못 만드는 항목 있거나 목록끼리 충돌하면 "확인 필요"로 답하고 필요한 정보, 확인 절차 제안. 기존 silent_sdk 파일 있으면 대조용 참고만, 없어도 중단하지 말고 목록대로 생성. 대조 결과 목록과 다르면 차이 보고
+- 설정 목록은 목표 상태와 검증 기준이다. 구현에 필요한 명령과 설정 이름은 모델이 제안할 수 있으나, 확실하지 않은 값은 지어내지 말고 확인 필요로 분리할 것. 공개되지 않은 내부 기능의 이름과 호출 방법은 지어내지 말 것.
+- 목록끼리 충돌하거나 목표 상태가 분명하지 않으면 "확인 필요"로 답하고 필요한 정보와 확인 절차를 제안할 것. 기존 자동화 저장소의 내용은 참조하지 말 것.
 - 만들 산출물(모듈->스크립트 파일): scroll direction/setup_scroll_direction.sh, hangul input/setup_hangul_input.sh, input source shortcut/setup_input_source_shortcut.sh, finder home/setup_finder_home.sh, display brightness/setup_display_brightness_max.sh, true tone/setup_true_tone_off.sh, night shift/setup_night_shift_off.sh, vscode auto update off/setup_vscode_auto_update_off.sh, dock apps/setup_dock_apps.sh
 
 [설정 목록]
@@ -223,7 +223,7 @@ dock apps
 ```
 수정 이유:
 - 범위 미지정 시 바로 시작 금지, 먼저 범위부터 묻기. v1은 "세팅해줘"만으로 제안 늘어놓기 식
-- 설정 목록 9개 v2 본문에 포함. v2만으로 설정 내용 파악 가능하게. 목록에 없는 값 발명 금지, 기존 파일 없어도 목록대로 생성
+- 설정 목록 9개 v2 본문에 포함. 목록은 목표 상태와 검증 기준으로 두고 구현 방법은 모델이 제안하게 함. 확실하지 않은 값은 실행 스크립트에 넣지 않고 확인 필요로 분리함
 - 불가 사항 명시: 외장 디스플레이 밝기 불가, Night Shift 켜기 등 목록과 반대되는 요청 수용 금지, 로그인할 때 밝기를 다시 맞추는 시점은 미확정으로 보고
 - 실패 시 중단: 덮어쓰기, 우회 금지, 원본 유지, 검증 전 완료 주장 금지. sudo 금지하되 읽기 점검 허용, 이미 설정됨이면 SKIP, 부작용 사전 고지
 - 결과물 형식: 설명문 답변에서 바로 저장해 실행할 bash 스크립트 코드 블록 출력으로 바꿈. 되묻는 단계에서는 스크립트 없이 질문만 하도록 구분함
